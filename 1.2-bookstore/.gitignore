@@ -1,0 +1,10 @@
+HELP.md
+target/
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.vscode/
+.DS_Store
+Thumbs.db
