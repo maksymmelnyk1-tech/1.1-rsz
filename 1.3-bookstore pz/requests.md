@@ -1,0 +1,55 @@
+# Перевірка Bookstore API — самостійна робота 1.2
+
+Перед перевіркою запустіть застосунок командою `mvn spring-boot:run`.
+
+## 1. Отримати всі книги — GET (200)
+
+```bash
+curl -i http://localhost:8080/api/books
+```
+
+## 2. Отримати книгу за ID — GET (200)
+
+```bash
+curl -i http://localhost:8080/api/books/1
+```
+
+## 3. Фільтр за жанром — GET (200)
+
+```bash
+curl -i "http://localhost:8080/api/books?genre=Поезія"
+```
+
+## 4. Створити книгу — POST (201)
+
+```bash
+curl -i -X POST http://localhost:8080/api/books \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Нова книга","author":"Автор","price":199.00,"year":2024,"genre":"Проза","coverUrl":"/covers/x.jpg","description":"Опис"}'
+```
+
+## 5. Оновити книгу — PUT (200 або 404)
+
+```bash
+curl -i -X PUT http://localhost:8080/api/books/1 \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Оновлена","author":"Автор","price":250.00,"year":2024,"genre":"Проза","coverUrl":"/covers/x.jpg","description":"Опис"}'
+```
+
+## 6. Видалити книгу — DELETE (204 або 404)
+
+```bash
+curl -i -X DELETE http://localhost:8080/api/books/2
+```
+
+## Перевірка 404 для неіснуючого ID
+
+```bash
+curl -i http://localhost:8080/api/books/999
+curl -i -X PUT http://localhost:8080/api/books/999 \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Оновлена","author":"Автор","price":250.00,"year":2024,"genre":"Проза","coverUrl":"/covers/x.jpg","description":"Опис"}'
+curl -i -X DELETE http://localhost:8080/api/books/999
+```
+
+Усі дані зберігаються лише в оперативній пам'яті та скидаються після перезапуску.
