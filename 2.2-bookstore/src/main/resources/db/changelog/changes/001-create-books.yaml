@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-books
+      author: maksymmelnyk1-tech
+      changes:
+        - createTable:
+            tableName: books
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: {primaryKey: true, nullable: false}
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints: {nullable: false}
+              - column:
+                  name: author
+                  type: varchar(255)
+              - column:
+                  name: price
+                  type: numeric(38,2)
+              - column:
+                  name: year
+                  type: integer
+              - column:
+                  name: cover_url
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: genre
+                  type: varchar(255)

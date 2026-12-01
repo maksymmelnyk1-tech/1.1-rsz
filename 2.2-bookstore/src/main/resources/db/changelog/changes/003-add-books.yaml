@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-books
+      author: maksymmelnyk1-tech
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Сом"}
+              - column: {name: author, value: "Остап Вишня"}
+              - column: {name: price, valueNumeric: 310.00}
+              - column: {name: year, valueNumeric: 1953}
+              - column: {name: cover_url, value: "/covers/book-21.jpg"}
+              - column: {name: description, value: "Навчальний запис: Сом."}
+              - column: {name: genre, value: "Гумор"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "Зачарована Десна"}
+              - column: {name: author, value: "Олександр Довженко"}
+              - column: {name: price, valueNumeric: 320.00}
+              - column: {name: year, valueNumeric: 1956}
+              - column: {name: cover_url, value: "/covers/book-22.jpg"}
+              - column: {name: description, value: "Навчальний запис: Зачарована Десна."}
+              - column: {name: genre, value: "Повість"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: title, value: "Собор"}
+              - column: {name: author, value: "Олесь Гончар"}
+              - column: {name: price, valueNumeric: 330.00}
+              - column: {name: year, valueNumeric: 1968}
+              - column: {name: cover_url, value: "/covers/book-23.jpg"}
+              - column: {name: description, value: "Навчальний запис: Собор."}
+              - column: {name: genre, value: "Роман"}
+        - sql:
+            sql: "ALTER TABLE books ALTER COLUMN id RESTART WITH 24"
