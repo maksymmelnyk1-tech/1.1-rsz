@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-books-affordable-view
+      author: maksymmelnyk1-tech
+      changes:
+        - createView:
+            viewName: books_affordable
+            selectQuery: SELECT * FROM books WHERE price <= 200
+  - changeSet:
+      id: 005-count-books-by-author
+      author: maksymmelnyk1-tech
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE FUNCTION count_books_by_author(p_author text)
+              RETURNS bigint LANGUAGE sql STABLE AS $$
+                SELECT count(*) FROM books WHERE lower(author) = lower(p_author);
+              $$;
